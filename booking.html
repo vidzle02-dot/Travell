@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WANDER | Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Booking Page Styles */
+        body {
+            background-color: var(--bg-navy-dark);
+        }
+        .booking-layout {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+        @media (min-width: 992px) {
+            .booking-layout {
+                flex-direction: row;
+            }
+        }
+        
+        .booking-sidebar {
+            background: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&w=800&q=80') center/cover;
+            position: relative;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (min-width: 992px) {
+            .booking-sidebar {
+                width: 40%;
+                position: sticky;
+                top: 0;
+                height: 100vh;
+            }
+        }
+        .booking-sidebar::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(5,7,13,0.8), rgba(5,7,13,0.4));
+            z-index: 1;
+        }
+        .booking-sidebar-content {
+            position: relative;
+            z-index: 2;
+        }
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: white;
+        }
+        .booking-summary {
+            margin-top: auto;
+            padding-top: 4rem;
+        }
+        .booking-summary h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Syne', sans-serif;
+        }
+        .summary-details p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .summary-total {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            color: var(--accent-gold);
+        }
+
+        .booking-main {
+            flex: 1;
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .booking-container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .booking-step {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .booking-step.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-family: 'Syne', sans-serif;
+            color: white;
+        }
+        
+        /* Form Overrides for Page */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-coral);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 15px rgba(255, 92, 58, 0.1);
+        }
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem top 50%;
+            background-size: 0.8rem auto;
+        }
+        .form-group select option {
+            background: var(--bg-navy-dark);
+        }
+
+        .tier-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .tier-card {
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tier-card:hover, .tier-card.selected {
+            border-color: var(--accent-coral);
+            background: rgba(255, 92, 58, 0.1);
+        }
+        .tier-info h4 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+        .tier-info p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+        .tier-price { font-weight: 700; color: var(--accent-gold); font-size: 1.2rem; }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            align-items: center;
+        }
+        .btn-prev {
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            border: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .btn-prev:hover { color: white; }
+        
+        .progress-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+        }
+        .progress-dot {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+        .progress-dot.active {
+            background: var(--accent-coral);
+        }
+        
+        .success-icon {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="loader"></div>
+    <div class="cursor" id="cursor"></div>
+
+    <div class="booking-layout">
+        <!-- Sidebar -->
+        <aside class="booking-sidebar">
+            <div class="booking-sidebar-content">
+                <a href="index.html" class="logo hoverable">WANDER</a>
+            </div>
+            <div class="booking-sidebar-content booking-summary">
+                <h2>Your Journey</h2>
+                <div class="summary-details">
+                    <p><span>Destination</span> <span id="sum-dest">Santorini, Greece</span></p>
+                    <p><span>Travelers</span> <span id="sum-trav">2 Explorers</span></p>
+                    <p><span>Experience</span> <span id="sum-tier">Immersive</span></p>
+                </div>
+                <div class="summary-total">
+                    <span>Total Estimate</span>
+                    <span>$2,400</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="booking-main" id="booking-flow">
+            <div class="booking-container">
+                
+                <div class="progress-bar">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="booking-step active" id="step-1">
+                    <h3 class="step-title">Trip Details</h3>
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <select id="b-dest" class="hoverable">
+                            <option>Santorini, Greece</option>
+                            <option>Kyoto, Japan</option>
+                            <option>Patagonia, Chile</option>
+                            <option>Bali, Indonesia</option>
+                            <option>Sahara, Morocco</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Travel Dates</label>
+                        <input type="month" id="b-dates" class="hoverable">
+                    </div>
+                    <div class="form-group">
+                        <label>Travelers</label>
+                        <select id="b-travelers" class="hoverable">
+                            <option>1 Explorer</option>
+                            <option selected>2 Explorers</option>
+                            <option>3 Explorers</option>
+                            <option>4+ Explorers</option>
+                        </select>
+                    </div>
+                    <div class="modal-buttons">
+                        <div></div>
+                        <button class="cta-btn hoverable" onclick="nextStep(2)">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="booking-step" id="step-2">
+                    <h3 class="step-title">Experience Tier</h3>
+                    <div class="tier-cards">
+                        <div class="tier-card hoverable" onclick="selectTier(this)">
+                            <div class="tier-info">
+                                <h4>Essential</h4>
+                                <p>Boutique stays & curated self-guided tours</p>
+                            </div>
+                            <div class="tier-price">$</div>
+                        </div>
+                        <div class="tier-card selected hoverable" onclick="selectTier(this)">
+                            <div class="tier-info">
+                                <h4>Immersive</h4>
+                                <p>4-star stays, local guide & exclusive access</p>
+                            </div>
+                            <div class="tier-price">$$</div>
+                        </div>
+                        <div class="tier-card hoverable" onclick="selectTier(this)">
+                            <div class="tier-info">
+                                <h4>Ultra-Luxury</h4>
+                                <p>5-star resorts, private transfers & heli-tours</p>
+                            </div>
+                            <div class="tier-price">$$$</div>
+                        </div>
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="btn-prev hoverable" onclick="prevStep(1)">&larr; Back</button>
+                        <button class="cta-btn hoverable" onclick="nextStep(3)">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="booking-step" id="step-3">
+                    <h3 class="step-title">Traveler Info</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" class="hoverable">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" class="hoverable">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+1 (555) 000-0000" class="hoverable">
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="btn-prev hoverable" onclick="prevStep(2)">&larr; Back</button>
+                        <button class="cta-btn hoverable" onclick="nextStep(4)">To Payment</button>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="booking-step" id="step-4">
+                    <h3 class="step-title">Payment</h3>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="0000 0000 0000 0000" class="hoverable">
+                    </div>
+                    <div style="display:flex; gap:1.5rem;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Expiry</label>
+                            <input type="text" placeholder="MM/YY" class="hoverable">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>CVC</label>
+                            <input type="text" placeholder="123" class="hoverable">
+                        </div>
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="btn-prev hoverable" onclick="prevStep(3)">&larr; Back</button>
+                        <button class="cta-btn hoverable" onclick="confirmBooking()">Confirm Booking</button>
+                    </div>
+                </div>
+
+                <!-- Step 5 (Success) -->
+                <div class="booking-step" id="step-5" style="text-align: center;">
+                    <div class="success-icon">✈️</div>
+                    <h3 class="step-title" style="font-size: 3rem; margin-bottom: 0.5rem; color: var(--accent-gold);">You're Going!</h3>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 3rem; font-size: 1.1rem;">Your adventure is confirmed. We've sent the itinerary to your email.</p>
+                    <a href="index.html" class="cta-btn btn-outline hoverable">Return Home</a>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

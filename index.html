@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WANDER | Go Beyond the Map</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Syne:wght@400..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo hoverable">WANDER</a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="hoverable">Home</a></li>
+                <li><a href="#destinations" class="hoverable">Destinations</a></li>
+                <li><a href="#how-it-works" class="hoverable">How It Works</a></li>
+                <li><a href="#testimonials" class="hoverable">Stories</a></li>
+            </ul>
+            <a href="booking.html" class="nav-cta hoverable">Plan Trip</a>
+        </div>
+    </nav>
+
+
+    <!-- Loader -->
+    <div id="loader"></div>
+
+    <!-- Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="filmstrip">
+            <div class="filmstrip-inner">
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&w=800&q=80" alt="Travel"></div>
+            </div>
+            <div class="filmstrip-inner">
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&w=800&q=80" alt="Travel"></div>
+                <div class="filmstrip-item"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&w=800&q=80" alt="Travel"></div>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title reveal delay-1">WANDER</h1>
+            <p class="hero-subtitle reveal delay-2">Go beyond the map.</p>
+            <a href="#destinations" class="cta-btn reveal delay-3 hoverable">Start Exploring &rarr;</a>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- 2. MARQUEE TICKER -->
+    <div class="marquee-wrapper">
+        <div class="marquee-inner">
+            <div class="marquee-item">Santorini ✦ Kyoto ✦ Machu Picchu ✦ Amalfi Coast ✦ Patagonia ✦ Sahara Desert ✦ Bali ✦ New Zealand ✦</div>
+            <div class="marquee-item">Santorini ✦ Kyoto ✦ Machu Picchu ✦ Amalfi Coast ✦ Patagonia ✦ Sahara Desert ✦ Bali ✦ New Zealand ✦</div>
+        </div>
+    </div>
+
+    <!-- 3. FEATURED DESTINATIONS -->
+    <section id="destinations">
+        <h2 class="section-title reveal"><span>Where Will You Go?</span></h2>
+        
+        <div class="destinations-grid">
+            <!-- Card 1 -->
+            <a href="destination.html?place=Santorini" class="dest-card reveal delay-1 hoverable">
+                <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&w=800&q=80" alt="Santorini" class="dest-img">
+                <div class="dest-info glass">
+                    <div class="dest-meta">
+                        <span><span class="star">✦</span> 4.9</span>
+                        <span>From $1,200</span>
+                    </div>
+                    <h3 class="dest-name">Santorini, Greece</h3>
+                    <div class="dest-explore">Explore &rarr;</div>
+                </div>
+            </a>
+            
+            <!-- Card 2 -->
+            <a href="destination.html?place=Kyoto" class="dest-card reveal delay-2 hoverable">
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&w=800&q=80" alt="Kyoto" class="dest-img">
+                <div class="dest-info glass">
+                    <div class="dest-meta">
+                        <span><span class="star">✦</span> 4.8</span>
+                        <span>From $950</span>
+                    </div>
+                    <h3 class="dest-name">Kyoto, Japan</h3>
+                    <div class="dest-explore">Explore &rarr;</div>
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="destination.html?place=Patagonia" class="dest-card reveal delay-3 hoverable">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&w=800&q=80" alt="Patagonia" class="dest-img">
+                <div class="dest-info glass">
+                    <div class="dest-meta">
+                        <span><span class="star">✦</span> 5.0</span>
+                        <span>From $1,800</span>
+                    </div>
+                    <h3 class="dest-name">Patagonia, Chile</h3>
+                    <div class="dest-explore">Explore &rarr;</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. SCROLL-DRIVEN STORY -->
+    <section class="story-container" id="story-trigger">
+        <div class="story-sticky">
+            <!-- Background Images -->
+            <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&w=1600&q=80" class="story-bg active" id="bg-1" alt="Santorini">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&w=1600&q=80" class="story-bg" id="bg-2" alt="Kyoto">
+            <img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&w=1600&q=80" class="story-bg" id="bg-3" alt="Sahara">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&w=1600&q=80" class="story-bg" id="bg-4" alt="Bali">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&w=1600&q=80" class="story-bg" id="bg-5" alt="India">
+
+            <!-- Texts -->
+            <div class="story-content display-font">
+                <h2 class="story-text active" id="text-1">Santorini<br><span style="font-size: 0.35em; font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-top: 1rem;">Greece</span></h2>
+                <h2 class="story-text" id="text-2">Kyoto<br><span style="font-size: 0.35em; font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-top: 1rem;">Japan</span></h2>
+                <h2 class="story-text" id="text-3">Sahara<br><span style="font-size: 0.35em; font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-top: 1rem;">Morocco</span></h2>
+                <h2 class="story-text" id="text-4">Bali<br><span style="font-size: 0.35em; font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-top: 1rem;">Indonesia</span></h2>
+                <h2 class="story-text" id="text-5">Taj Mahal<br><span style="font-size: 0.35em; font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-top: 1rem;">India</span></h2>
+            </div>
+
+            <!-- Progress Dots -->
+            <div class="story-progress">
+                <div class="story-dot active" id="dot-1"></div>
+                <div class="story-dot" id="dot-2"></div>
+                <div class="story-dot" id="dot-3"></div>
+                <div class="story-dot" id="dot-4"></div>
+                <div class="story-dot" id="dot-5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. STATS BANNER -->
+    <div class="stats-banner" id="stats">
+        <div class="stat-item reveal delay-1">
+            <div class="stat-num counter" data-target="120">0</div>
+            <div class="stat-label">Countries</div>
+        </div>
+        <div class="stat-item reveal delay-2">
+            <div class="stat-num counter" data-target="50000">0</div>
+            <div class="stat-label">Travelers</div>
+        </div>
+        <div class="stat-item reveal delay-3">
+            <div class="stat-num counter" data-target="98">0</div>
+            <div class="stat-label">Satisfaction %</div>
+        </div>
+        <div class="stat-item reveal delay-4">
+            <div class="stat-num counter" data-target="12">0</div>
+            <div class="stat-label">Years of Adventure</div>
+        </div>
+    </div>
+
+    <!-- 6. HOW IT WORKS -->
+    <section class="how-it-works">
+        <h2 class="section-title reveal"><span>Plan. Book. Go.</span></h2>
+        
+        <div class="steps-container">
+            <!-- Animated Journey Map (SVG) -->
+            <svg class="journey-map-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background dashed path -->
+                <path d="M 0,100 C 250,-50 250,250 500,100 C 750,-50 750,250 1000,100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" stroke-dasharray="12 12" stroke-linecap="round" />
+                <!-- Foreground drawing path -->
+                <path id="journey-path-active" d="M 0,100 C 250,-50 250,250 500,100 C 750,-50 750,250 1000,100" fill="none" stroke="var(--accent-coral)" stroke-width="4" stroke-linecap="round" />
+                <!-- Traveler Icon -->
+                <g id="journey-traveler">
+                    <circle cx="0" cy="0" r="8" fill="var(--accent-gold)" />
+                    <circle cx="0" cy="0" r="16" fill="none" stroke="var(--accent-gold)" stroke-width="2" class="traveler-pulse" />
+                </g>
+            </svg>
+
+            <div class="step-card glass reveal delay-1 hoverable">
+                <div class="step-bg-num">01</div>
+                <div class="step-content">
+                    <h3 class="step-title">Tell us your dream</h3>
+                    <p class="step-desc">Share your ideal destinations, pace, and vibe. We listen to the unspoken desires of your wanderlust.</p>
+                </div>
+            </div>
+
+            <div class="step-card glass reveal delay-2 hoverable">
+                <div class="step-bg-num">02</div>
+                <div class="step-content">
+                    <h3 class="step-title">We craft your journey</h3>
+                    <p class="step-desc">Our experts build a seamless itinerary, booking boutique stays and authentic local experiences.</p>
+                </div>
+            </div>
+
+            <div class="step-card glass reveal delay-3 hoverable">
+                <div class="step-bg-num">03</div>
+                <div class="step-content">
+                    <h3 class="step-title">You just show up</h3>
+                    <p class="step-desc">Pack your bags and step out the door. Every detail is handled so you can focus on the adventure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TESTIMONIALS -->
+    <section class="testimonials">
+        <h2 class="section-title reveal"><span>Traveler Stories</span></h2>
+        
+        <div class="test-grid">
+            <div class="test-card sticky-note reveal delay-1 hoverable">
+                <div class="stars">✦✦✦✦✦</div>
+                <p class="quote">"An absolute dream. I didn't have to worry about a single detail. WANDER curated an experience that felt perfectly tailored to me."</p>
+                <div class="author-info">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&w=150&q=80" alt="Sarah" class="author-avatar">
+                    <div class="author-meta">
+                        <h4>Sarah M.</h4>
+                        <span>Visited Kyoto</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-card sticky-note reveal delay-2 hoverable">
+                <div class="stars">✦✦✦✦✦</div>
+                <p class="quote">"I've traveled the world, but the places WANDER took me in Patagonia were off every map. Life-changing."</p>
+                <div class="author-info">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&w=150&q=80" alt="David" class="author-avatar">
+                    <div class="author-meta">
+                        <h4>David L.</h4>
+                        <span>Visited Patagonia</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-card sticky-note reveal delay-3 hoverable">
+                <div class="stars">✦✦✦✦✦</div>
+                <p class="quote">"The sunset over Santorini was magical. This was the smoothest, most luxurious trip of our lives."</p>
+                <div class="author-info">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&w=150&q=80" alt="Emma" class="author-avatar">
+                    <div class="author-meta">
+                        <h4>Emma W.</h4>
+                        <span>Visited Santorini</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CALL TO ACTION -->
+    <section class="cta-section">
+        <canvas id="particles"></canvas>
+        <div class="cta-content">
+            <h2 class="cta-lead reveal">Don't just dream it.</h2>
+            <div class="cta-massive reveal delay-1 display-font">GO.</div>
+            <div class="cta-buttons reveal delay-2">
+                <a href="booking.html" class="cta-btn hoverable">Plan My Trip</a>
+                <a href="#destinations" class="cta-btn btn-outline hoverable">Browse Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <div class="footer-logo">WANDER</div>
+                <p class="footer-desc">Curating extraordinary journeys for those who seek to go beyond the map.</p>
+                <div class="socials">
+                    <a href="#" class="social-icon hoverable">
+                        <svg viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon hoverable">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="#destinations" class="hoverable">Destinations</a></li>
+                    <li><a href="#" class="hoverable">Journeys</a></li>
+                    <li><a href="#" class="hoverable">Travel Styles</a></li>
+                    <li><a href="#" class="hoverable">Offers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#" class="hoverable">About Us</a></li>
+                    <li><a href="#" class="hoverable">Our Experts</a></li>
+                    <li><a href="#" class="hoverable">Journal</a></li>
+                    <li><a href="#" class="hoverable">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Legal</h5>
+                <ul>
+                    <li><a href="#" class="hoverable">Terms of Service</a></li>
+                    <li><a href="#" class="hoverable">Privacy Policy</a></li>
+                    <li><a href="#" class="hoverable">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Wander. Made for those who move.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="main.js"></script>
+</body>
+</html>
